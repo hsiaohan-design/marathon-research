@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>40+ 女性跑者馬拉松研究計畫</title>
+<style>
+  :root {
+    /* ColorHunt 配色 #F5D2D2 #F8F7BA #BDE3C3 #A3CCDA */
+    --p1: #F5D2D2;  --c1: #A04060;  /* 粉玫瑰 */
+    --p2: #BDE3C3;  --c2: #2D6B44;  /* 鼠尾草綠 */
+    --p3: #F8F7BA;  --c3: #7A6010;  /* 奶油黃 */
+    --p4: #A3CCDA;  --c4: #1A5872;  /* 霧霾藍 */
+    --p5: #DCC8EC;  --c5: #6B3880;  /* 薰衣草紫（衍生）*/
+    --bg: #F9F7F4;
+    --bg2: #FFFFFF;
+    --bg3: #F0EBE4;
+    --text: #2A2535;
+    --muted: #7A7085;
+    --border: #E8E0DA;
+    --radius: 12px;
+    --shadow: 0 1px 4px rgba(42,37,53,0.07), 0 4px 16px rgba(42,37,53,0.05);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: linear-gradient(160deg, #F5D2D2 0%, #F8F7BA 35%, #BDE3C3 65%, #A3CCDA 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 64px 24px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: rgba(255,255,255,0.38);
+    pointer-events: none;
+  }
+  .hero-label {
+    display: inline-block;
+    background: rgba(255,255,255,0.7);
+    border: 1px solid rgba(160,64,96,0.25);
+    color: var(--c1);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    padding: 4px 14px;
+    border-radius: 999px;
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .hero h1 {
+    font-size: clamp(26px, 5vw, 46px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, var(--c1) 0%, var(--c4) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+    position: relative;
+  }
+  .hero-sub {
+    color: #5A5068;
+    font-size: 16px;
+    max-width: 560px;
+    margin: 0 auto 32px;
+    position: relative;
+  }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    position: relative;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat .num {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--c4);
+  }
+  .hero-stat .label {
+    font-size: 12px;
+    color: #5A5068;
+  }
+
+  /* ─── NAV ─── */
+  .nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(249,247,244,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 1px 8px rgba(42,37,53,0.06);
+  }
+  .nav {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    gap: 4px;
+    padding: 0 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 14px 14px;
+    white-space: nowrap;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  .nav a:hover { color: var(--text); }
+  .nav a.s1:hover, .nav a.s1.active { color: var(--c1); border-color: var(--c1); }
+  .nav a.s2:hover, .nav a.s2.active { color: var(--c2); border-color: var(--c2); }
+  .nav a.s3:hover, .nav a.s3.active { color: var(--c3); border-color: var(--c3); }
+  .nav a.s4:hover, .nav a.s4.active { color: var(--c4); border-color: var(--c4); }
+  .nav a.s5:hover, .nav a.s5.active { color: var(--c5); border-color: var(--c5); }
+  .nav a.all:hover, .nav a.all.active { color: var(--text); border-color: var(--text); }
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ─── LAYOUT ─── */
+  .main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  /* ─── SECTION ─── */
+  .section {
+    margin-bottom: 64px;
+    scroll-margin-top: 60px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-num {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 800;
+    flex-shrink: 0;
+  }
+  .section-title { font-size: 22px; font-weight: 700; }
+  .section-tag {
+    margin-left: auto;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+
+  /* ─── CARDS ─── */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+  .card-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .card-value {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+  .card-desc {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* ─── TABLES ─── */
+  .table-wrap { overflow-x: auto; margin-bottom: 20px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  th {
+    text-align: left;
+    padding: 10px 14px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: var(--bg3);
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #FDF9F6; }
+  .td-key { color: var(--muted); font-size: 13px; white-space: nowrap; }
+  .td-val { font-weight: 500; }
+
+  /* ─── CALLOUT ─── */
+  .callout {
+    border-left: 3px solid;
+    padding: 14px 18px;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    margin-bottom: 20px;
+    font-size: 14px;
+  }
+  .callout strong { display: block; margin-bottom: 4px; font-size: 13px; }
+
+  /* ─── GRID 2 COL ─── */
+  .grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  @media (max-width: 640px) { .grid2 { grid-template-columns: 1fr; } }
+
+  .block {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+  .block h4 {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .block ul {
+    list-style: none;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .block ul li {
+    padding: 5px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .block ul li:last-child { border-bottom: none; }
+  .block ul li span { color: var(--text); font-weight: 500; text-align: right; }
+
+  /* ─── BADGE ─── */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  /* ─── OVERVIEW TABLE ─── */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+  .overview-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+    display: block;
+    box-shadow: var(--shadow);
+  }
+  .overview-card:hover { box-shadow: 0 4px 20px rgba(42,37,53,0.12); }
+  .overview-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .overview-card:hover { transform: translateY(-2px); }
+  .overview-card .oc-num { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+  .overview-card .oc-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 8px; }
+  .overview-card .oc-key { font-size: 12px; color: var(--muted); }
+
+  /* ─── INTEGRATION ─── */
+  .int-table td:first-child { color: var(--muted); font-size: 13px; width: 150px; }
+  .int-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px; height: 18px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    margin-right: 2px;
+    vertical-align: middle;
+  }
+
+  /* ─── TIMELINE ─── */
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  @media (max-width: 640px) { .timeline { grid-template-columns: repeat(3, 1fr); } }
+  .tl-item {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 10px;
+    text-align: center;
+    font-size: 12px;
+    box-shadow: var(--shadow);
+  }
+  .tl-month { font-weight: 700; font-size: 13px; margin-bottom: 4px; }
+  .tl-temp { font-size: 11px; color: var(--muted); margin-bottom: 6px; }
+  .tl-tag {
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+
+  /* ─── PACE TABLE ─── */
+  .pace-big {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--c3);
+    margin-bottom: 4px;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--muted);
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ─── PROGRESS BARS ─── */
+  .progress-row { margin-bottom: 10px; }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .progress-bar {
+    height: 8px;
+    background: var(--bg3);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 1s ease;
+  }
+
+  /* ─── COLOUR UTILITIES ─── */
+  .color-1 { color: var(--c1); }
+  .color-2 { color: var(--c2); }
+  .color-3 { color: var(--c3); }
+  .color-4 { color: var(--c4); }
+  .color-5 { color: var(--c5); }
+  .bg-1 { background: #FBE9EA; border-color: #E8B8C4; }
+  .bg-2 { background: #E4F4E8; border-color: #96CCA3; }
+  .bg-3 { background: #FDFBDE; border-color: #D4CA72; }
+  .bg-4 { background: #E2F0F6; border-color: #80B8CC; }
+  .bg-5 { background: #F0E8F8; border-color: #C4A0D8; }
+  .h2 { font-size: 15px; font-weight: 700; margin: 20px 0 12px; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-label">🏃‍♀️ ARS v3.9.4 深度研究報告 · 2026-05-21</div>
+  <h1>40+ 女性跑者<br>馬拉松研究計畫</h1>
+  <p class="hero-sub">五個子研究的系統文獻整合 · 從半馬破百到台灣在地化實踐</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num">5</div><div class="label">子研究</div></div>
+    <div class="hero-stat"><div class="num">40+</div><div class="label">目標族群（歲）</div></div>
+    <div class="hero-stat"><div class="num">1:40</div><div class="label">半馬目標完賽</div></div>
+    <div class="hero-stat"><div class="num">50+</div><div class="label">引用文獻</div></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav-wrap">
+  <nav class="nav">
+    <a href="#overview" class="all">📊 總覽</a>
+    <a href="#s1" class="s1"><span class="dot" style="background:var(--p1)"></span>① 半馬破百</a>
+    <a href="#s2" class="s2"><span class="dot" style="background:var(--p2)"></span>② 傷害預防</a>
+    <a href="#s3" class="s3"><span class="dot" style="background:var(--p3)"></span>③ 配速補給</a>
+    <a href="#s4" class="s4"><span class="dot" style="background:var(--p4)"></span>④ 心理動機</a>
+    <a href="#s5" class="s5"><span class="dot" style="background:var(--p5)"></span>⑤ 台灣在地化</a>
+    <a href="#integration" class="all">🧩 整合</a>
+  </nav>
+</div>
+
+<div class="main">
+
+<!-- ═══ OVERVIEW ═══ -->
+<section class="section" id="overview">
+  <div class="section-header">
+    <div class="section-num" style="background:rgba(241,245,249,0.08)">📊</div>
+    <div class="section-title">五份子研究總覽</div>
+  </div>
+
+  <div class="overview-grid">
+    <a class="overview-card" href="#s1" style="border-color:var(--p1)">
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--p1)"></div>
+      <div class="oc-num">子研究一</div>
+      <div class="oc-title">半馬破百策略</div>
+      <div class="oc-key">極化訓練 · VO2max · 12 個月週期</div>
+    </a>
+    <a class="overview-card" href="#s2" style="border-color:var(--p2)">
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--p2)"></div>
+      <div class="oc-num">子研究二</div>
+      <div class="oc-title">傷害預防與營養</div>
+      <div class="oc-key">ACWR · RED-S · 骨骼營養四柱</div>
+    </a>
+    <a class="overview-card" href="#s3" style="border-color:var(--p3)">
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--p3)"></div>
+      <div class="oc-num">子研究三</div>
+      <div class="oc-title">配速與能量補給</div>
+      <div class="oc-key">Even split · 腸道訓練 · 低血鈉症</div>
+    </a>
+    <a class="overview-card" href="#s4" style="border-color:var(--p4)">
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--p4)"></div>
+      <div class="oc-num">子研究四</div>
+      <div class="oc-title">心理與動機</div>
+      <div class="oc-key">自尊驅動 · 意象訓練 · 賽前焦慮</div>
+    </a>
+    <a class="overview-card" href="#s5" style="border-color:var(--p5)">
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--p5)"></div>
+      <div class="oc-num">子研究五</div>
+      <div class="oc-title">台灣在地化</div>
+      <div class="oc-key">台北馬數據 · 熱適應 · 在地資源</div>
+    </a>
+  </div>
+
+  <div class="callout bg-1" style="border-color:var(--c1)">
+    <strong class="color-1">本研究的核心原則</strong>
+    維持訓練量 > 單純加強度　｜　修復荷爾蒙環境 > 硬撐　｜　精準營養 > 依賴意志力　｜　補給不是選項，是成績變數
+  </div>
+</section>
+
+<!-- ═══ S1 ═══ -->
+<section class="section" id="s1">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--p1);color:var(--c1)">1</div>
+    <div class="section-title">半馬破百策略 <span style="font-size:14px;color:var(--muted);font-weight:400">sub-1:40:00</span></div>
+    <span class="section-tag badge" style="background:var(--p1);color:var(--c1)">✅ 完成</span>
+  </div>
+
+  <div class="cards">
+    <div class="card" style="border-color:var(--p1)">
+      <div class="card-label color-1">目標配速</div>
+      <div class="card-value color-1">4:44<span style="font-size:14px">/km</span></div>
+      <div class="card-desc">全程平均，21.0975 km</div>
+    </div>
+    <div class="card" style="border-color:var(--p1)">
+      <div class="card-label color-1">VO2max 需求</div>
+      <div class="card-value color-1">46–52</div>
+      <div class="card-desc">mL/kg/min（模型估算）</div>
+    </div>
+    <div class="card" style="border-color:var(--p1)">
+      <div class="card-label color-1">VO2max 年衰退</div>
+      <div class="card-value color-1">0.5–2.4%</div>
+      <div class="card-desc">39% 的變異可由訓練量解釋</div>
+    </div>
+    <div class="card" style="border-color:var(--p1)">
+      <div class="card-label color-1">肌力訓練見效</div>
+      <div class="card-value color-1">12 週</div>
+      <div class="card-desc">以上才看到跑步表現改善</div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="block">
+      <h4><span style="color:var(--c1)">●</span> 極化訓練強度分配</h4>
+      <ul>
+        <li>Zone 1（輕鬆）<span style="color:var(--c1)">80% &lt;75% HRmax</span></li>
+        <li>Zone 2（閾值，少用）<span>&lt;5%</span></li>
+        <li>Zone 3（高強度）<span style="color:var(--c1)">20% &gt;90% HRmax</span></li>
+      </ul>
+      <div style="margin-top:14px;font-size:12px;color:var(--muted)">Stöggl & Sperlich (2014)：極化訓練組 VO2max 增幅優於純閾值或高量訓練</div>
+    </div>
+    <div class="block">
+      <h4><span style="color:var(--c1)">●</span> 每週訓練結構</h4>
+      <ul>
+        <li>輕鬆跑 / 長跑<span>3–4 次（長跑 16–20 km）</span></li>
+        <li>乳酸閾值跑<span>1 次 @ 5:00–5:10/km</span></li>
+        <li>間歇<span>1 次 1000m × 4–6 組</span></li>
+        <li>肌力訓練<span>2 次（非高強度跑同日）</span></li>
+        <li>完全休息<span>1 天（必須）</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="h2 color-1">肌力訓練動作</div>
+  <div class="table-wrap">
+    <table>
+      <tr><th>動作</th><th>組數</th><th>重點肌群</th></tr>
+      <tr><td>深蹲 / 保加利亞分腿蹲</td><td>3 × 6–8（重量）</td><td>股四頭肌 + 臀肌</td></tr>
+      <tr><td>羅馬尼亞硬舉</td><td>3 × 8</td><td>後側鏈、臀肌</td></tr>
+      <tr><td>單腳提踵（加重）</td><td>3 × 12–15</td><td>小腿肌腱強化</td></tr>
+      <tr><td>彈力帶側走 + 蚌殼式</td><td>2 × 15</td><td>臀中肌穩定</td></tr>
+      <tr><td>棒式系列</td><td>3 × 30–45s</td><td>核心耐力</td></tr>
+    </table>
+  </div>
+
+  <div class="h2 color-1">營養目標</div>
+  <div class="table-wrap">
+    <table>
+      <tr><th>項目</th><th>目標</th><th>說明</th></tr>
+      <tr><td class="td-key">蛋白質</td><td class="td-val">1.6–2.0 g/kg/day</td><td>每餐 25–35 g；重訓後 30 min 補充</td></tr>
+      <tr><td class="td-key">鐵蛋白</td><td class="td-val">每 6 個月檢驗</td><td>&lt;30 µg/L 食補；&lt;15 µg/L 補劑</td></tr>
+      <tr><td class="td-key">維生素 D₃</td><td class="td-val">1,000–2,000 IU/day</td><td>目標血清 &gt;40 ng/mL</td></tr>
+      <tr><td class="td-key">鈣</td><td class="td-val">1,000–1,200 mg/day</td><td>分次補充，單次上限 500 mg</td></tr>
+      <tr><td class="td-key">能量底線</td><td class="td-val">≥45 kcal/kg FFM</td><td>+ 運動消耗（避免 RED-S）</td></tr>
+    </table>
+  </div>
+
+  <div class="callout bg-1" style="border-color:var(--c1)">
+    <strong class="color-1">⚠️ 更年期荷爾蒙</strong>
+    睡眠障礙盛行率 88%，身心疲憊 83%。HRT + 重訓效果優於任一單獨介入（Taaffe et al., 2001）。若症狀影響訓練一致性，建議諮詢婦科醫師討論 HRT 適用性。
+  </div>
+</section>
+
+<!-- ═══ S2 ═══ -->
+<section class="section" id="s2">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--p2);color:var(--c2)">2</div>
+    <div class="section-title">訓練傷害預防與營養策略</div>
+    <span class="section-tag badge" style="background:var(--p2);color:var(--c2)">✅ 完成</span>
+  </div>
+
+  <div class="callout bg-5" style="border-color:var(--c5)">
+    <strong style="color:var(--c5)">🚨 核心警示：RED-S 雙重地雷</strong>
+    停經後骨密度每年流失 2%（停經後 3–5 年最劇烈）。RED-S（能量不足）× 更年期（雌激素下降）= 骨應力傷害風險 <strong style="color:var(--c5)">×4.5</strong>。骨質一旦流失可能永遠無法完全恢復。
+  </div>
+
+  <div class="h2 color-2">ACWR 訓練負荷管理</div>
+  <div class="table-wrap">
+    <table>
+      <tr><th>ACWR 值</th><th>狀態</th><th>建議行動</th></tr>
+      <tr><td><strong class="color-2">0.8–1.3</strong></td><td><span class="badge" style="background:var(--p2);color:var(--c2)">✅ 安全</span></td><td>維持或謹慎增量</td></tr>
+      <tr><td><strong style="color:var(--c3)">1.3–1.5</strong></td><td><span class="badge" style="background:var(--p3);color:var(--c3)">⚠️ 警戒</span></td><td>暫停增量，觀察訊號</td></tr>
+      <tr><td><strong class="color-5">＞1.5</strong></td><td><span class="badge" style="background:var(--p5);color:var(--c5)">🚨 高風險</span></td><td>傷害率顯著上升</td></tr>
+    </table>
+  </div>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:20px">原則：新刺激第一週只做 50%；3 週加量 + 1 週減量週期。ACWR 應結合 RPE 和靜息心率監控。</p>
+
+  <div class="grid2">
+    <div class="block">
+      <h4><span style="color:var(--c2)">●</span> 跑前每次必做（5 分鐘）</h4>
+      <p style="font-size:22px;font-weight:800;color:var(--c2);margin:8px 0">蚌殼式 × 15</p>
+      <p style="font-size:22px;font-weight:800;color:var(--c2);margin-bottom:12px">彈力帶側走 × 15</p>
+      <p style="font-size:12px;color:var(--muted)">臀中肌啟動，預防 ITBS 與跑者膝。6 週後 22/24 人無痛，6 個月無復發。</p>
+    </div>
+    <div class="block">
+      <h4><span style="color:var(--c2)">●</span> 步頻修正</h4>
+      <p style="font-size:32px;font-weight:800;color:var(--c2);margin:8px 0">170–180</p>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:12px">步/分鐘目標值</p>
+      <ul>
+        <li>低於 165<span>每 2 週增加 2–3 步</span></li>
+        <li>效益<span>衝擊負荷率降低</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="h2 color-2">骨骼與軟組織營養四柱</div>
+  <div class="table-wrap">
+    <table>
+      <tr><th>營養素</th><th>目標</th><th>時機 / 備注</th></tr>
+      <tr><td><strong>鈣</strong></td><td>1,000–1,500 mg/day</td><td>分次；單次上限 500 mg；搭配飲食</td></tr>
+      <tr><td><strong>維生素 D₃ + K₂</strong></td><td>1,000–2,000 IU + 100 µg/day</td><td>目標血清 &gt;40 ng/mL</td></tr>
+      <tr><td><strong>膠原蛋白肽</strong></td><td>5–15 g/day</td><td>訓練前 1 hr + 維生素 C 50–100 mg（新興實證）</td></tr>
+      <tr><td><strong>Omega-3</strong></td><td>2–3 g EPA+DHA/day</td><td>隨含脂肪餐服用；改善肌腱膠原纖維</td></tr>
+    </table>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <tr><th>定期檢查</th><th>頻率</th></tr>
+      <tr><td>血清鐵蛋白 + 維生素 D</td><td>每 6 個月</td></tr>
+      <tr><td>DXA 骨密度掃描</td><td>每 2 年（已停經或有骨應力傷害史）</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ═══ S3 ═══ -->
+<section class="section" id="s3">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--p3);color:var(--c3)">3</div>
+    <div class="section-title">配速策略與能量補給</div>
+    <span class="section-tag badge" style="background:var(--p3);color:var(--c3)">✅ 完成</span>
+  </div>
+
+  <div class="callout bg-3" style="border-color:var(--c3)">
+    <strong class="color-3">🔑 40+ 女性的關鍵洞見</strong>
+    更年期後脂肪氧化率下降 <strong>33%</strong>，對賽中碳水的依賴程度比任何族群都高。補給應比一般建議<strong>更早開始（15–20 分鐘）</strong>、<strong>更頻繁執行</strong>。
+  </div>
+
+  <div class="h2 color-3">配速策略</div>
+  <div class="table-wrap">
+    <table>
+      <tr><th>距離</th><th>推薦策略</th><th>前半段</th><th>後半段</th></tr>
+      <tr><td>半馬 sub-1:40</td><td><strong class="color-3">Even split</strong></td><td>4:44/km</td><td>4:44/km</td></tr>
+      <tr><td>半馬（有餘力）</td><td>Slight negative</td><td>4:48–4:50/km</td><td>4:38–4:40/km</td></tr>
+      <tr><td>全馬</td><td><strong class="color-3">10-10-10 策略</strong></td><td>目標配速 -5–8 s/km</td><td>最後 10 km 全力衝刺</td></tr>
+    </table>
+  </div>
+  <div class="callout" style="background:rgba(107,56,128,0.08);border-color:var(--c5);color:var(--c5)">
+    ⚠️ 最大錯誤：前半段衝太快。前 3–5 km 感覺「太慢了」才是配速正確的主觀感受。
+  </div>
+
+  <div class="h2 color-3">補給對照表</div>
+  <div class="table-wrap">
+    <table>
+      <tr><th>面向</th><th>半馬（~100 分鐘）</th><th>全馬（3.5–5 小時）</th></tr>
+      <tr><td class="td-key">碳水目標</td><td>30–60 g/小時</td><td>60–90 g/小時</td></tr>
+      <tr><td class="td-key">第一次補給（40+ 女性）</td><td><strong class="color-3">第 15–20 分鐘</strong></td><td><strong class="color-3">第 20–25 分鐘</strong></td></tr>
+      <tr><td class="td-key">補給頻率</td><td>每 25–30 分鐘</td><td>每 20–25 分鐘</td></tr>
+      <tr><td class="td-key">電解質（鈉）</td><td>200–400 mg/小時</td><td>300–600 mg/小時</td></tr>
+      <tr><td class="td-key">水分策略</td><td colspan="2"><strong>以口渴感為準</strong>（低血鈉症盛行率 13%，過度飲水是主因）</td></tr>
+      <tr><td class="td-key">賽前碳水負荷</td><td>賽前晚餐 ×1.5</td><td>48–72 hr，8–12 g/kg/天</td></tr>
+    </table>
+  </div>
+
+  <div class="callout bg-3" style="border-color:var(--c3)">
+    <strong class="color-3">腸道訓練（不練則補給計畫無效）</strong>
+    6–8 週一致練習可提升腸道碳水吸收容量 20–40%。所有 &gt;70 分鐘的長跑都帶能量膠練習，使用比賽當天相同品牌口味。
+  </div>
+</section>
+
+<!-- ═══ S4 ═══ -->
+<section class="section" id="s4">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--p4);color:var(--c4)">4</div>
+    <div class="section-title">心理與動機面向</div>
+    <span class="section-tag badge" style="background:var(--p4);color:var(--c4)">✅ 完成</span>
+  </div>
+
+  <div class="callout bg-4" style="border-color:var(--c4)">
+    <strong class="color-4">🧠 核心洞見</strong>
+    生理訓練決定你能跑多快；心理訓練決定你是否真的跑出來。
+  </div>
+
+  <div class="h2 color-4">40+ 女性動機結構</div>
+  <div class="block" style="margin-bottom:20px">
+    <div class="progress-row">
+      <div class="progress-label"><span>健康維持</span><span class="color-4">★★★★★</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:100%;background:var(--p4)"></div></div>
+    </div>
+    <div class="progress-row">
+      <div class="progress-label"><span>自尊 / 自我效能</span><span class="color-4">★★★★★</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:100%;background:var(--p4)"></div></div>
+    </div>
+    <div class="progress-row">
+      <div class="progress-label"><span>心理應對（壓力釋放）</span><span class="color-4">★★★★★</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:100%;background:var(--p4)"></div></div>
+    </div>
+    <div class="progress-row">
+      <div class="progress-label"><span>社交歸屬</span><span class="color-4">★★★★</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:80%;background:var(--p4)"></div></div>
+    </div>
+    <div class="progress-row">
+      <div class="progress-label"><span>競爭 / 成就</span><span style="color:var(--muted)">★</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:20%;background:var(--border)"></div></div>
+    </div>
+    <p style="font-size:12px;color:var(--muted);margin-top:12px">每週小目標達成是主要動機燃料，比季度成績更重要。</p>
+  </div>
+
+  <div class="h2 color-4">更年期心理影響</div>
+  <div class="table-wrap">
+    <table>
+      <tr><th>症狀</th><th>盛行率</th><th>應對策略</th></tr>
+      <tr><td>焦慮</td><td><strong class="color-5">72%</strong></td><td>維持低至中強度跑步（跑步本身是治療）</td></tr>
+      <tr><td>憂鬱情緒</td><td><strong class="color-5">67%</strong></td><td>不要因症狀停跑，維持最低訓練量</td></tr>
+      <tr><td>腦霧</td><td><strong>50%+</strong></td><td>賽前固定儀式降低決策負荷</td></tr>
+    </table>
+  </div>
+  <div class="callout" style="background:rgba(107,56,128,0.08);border-color:var(--c5)">
+    <strong style="color:var(--c5)">負向循環警告</strong>
+    訓練動機下降 → 減少跑步 → 更年期症狀加重 → 動機進一步下降。<strong>打破方式：維持最低量的跑步。</strong>
+  </div>
+
+  <div class="h2 color-4">三大心理技能工具</div>
+  <div class="table-wrap">
+    <table>
+      <tr><th>工具</th><th>每天投入</th><th>核心做法</th></tr>
+      <tr><td><strong class="color-4">意象訓練</strong></td><td>睡前 5 min</td><td>視覺化明天課表 / 比賽關鍵里程碑（4–6 週見效）</td></tr>
+      <tr><td><strong class="color-4">三層目標設定</strong></td><td>週一 10 min</td><td>成果目標（方向）＋ 表現目標（可控）＋ 過程目標（每日成功）</td></tr>
+      <tr><td><strong class="color-4">正向自我對話</strong></td><td>訓練中</td><td>事先準備語句，疲勞時自動啟動（指導性 + 激勵性）</td></tr>
+    </table>
+  </div>
+
+  <div class="h2 color-4">賽前焦慮管理</div>
+  <div class="grid2">
+    <div class="block">
+      <h4><span class="color-4">●</span> 重新框架（最有效）</h4>
+      <p style="font-size:13px;color:var(--muted)">緊張時說「<strong style="color:var(--c4)">我很興奮</strong>」比「我要冷靜」帶來更好表現。焦慮與興奮的生理感受相同，差別只在認知標籤。</p>
+    </div>
+    <div class="block">
+      <h4><span class="color-4">●</span> 延長呼氣</h4>
+      <ul>
+        <li>吸氣<span>4 秒</span></li>
+        <li>呼氣<span class="color-4">6–8 秒</span></li>
+        <li>效果<span>啟動副交感神經</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ S5 ═══ -->
+<section class="section" id="s5">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--p5);color:var(--c5)">5</div>
+    <div class="section-title">台灣在地化資源與實踐建議</div>
+    <span class="section-tag badge" style="background:var(--p5);color:var(--c5)">✅ 完成</span>
+  </div>
+
+  <div class="cards">
+    <div class="card" style="border-color:var(--p5)">
+      <div class="card-label color-5">女性完賽佔比</div>
+      <div class="card-value color-5">21.1%</div>
+      <div class="card-desc">2025 台北馬（低於全球均值 35–40%）</div>
+    </div>
+    <div class="card" style="border-color:var(--p5)">
+      <div class="card-label color-5">最大完賽族群</div>
+      <div class="card-value color-5">40–49歲</div>
+      <div class="card-desc">男女皆然（成熟跑者是主力）</div>
+    </div>
+    <div class="card" style="border-color:var(--p5)">
+      <div class="card-label color-5">女性 40–49 平均</div>
+      <div class="card-value color-5">3:58</div>
+      <div class="card-desc">優於 30–39 歲族群（4:07）</div>
+    </div>
+    <div class="card" style="border-color:var(--p5)">
+      <div class="card-label color-5">熱適應消退率</div>
+      <div class="card-value color-5">2.5%</div>
+      <div class="card-desc">停止熱適應後每天消退</div>
+    </div>
+  </div>
+
+  <div class="h2 color-5">年度訓練行事曆</div>
+  <div class="timeline">
+    <div class="tl-item" style="border-color:var(--p1)">
+      <div class="tl-month color-1">12–2 月</div>
+      <div class="tl-temp">10–20°C</div>
+      <div class="tl-tag" style="background:var(--p1);color:var(--c1)">強化期</div>
+    </div>
+    <div class="tl-item" style="border-color:var(--p3)">
+      <div class="tl-month color-3">3 月</div>
+      <div class="tl-temp">18–24°C</div>
+      <div class="tl-tag" style="background:var(--p3);color:var(--c3)">熱適應</div>
+    </div>
+    <div class="tl-item" style="border-color:var(--p5)">
+      <div class="tl-month color-5">4 月</div>
+      <div class="tl-temp">22–28°C</div>
+      <div class="tl-tag" style="background:var(--p5);color:var(--c5)">台新女跑 🏆</div>
+    </div>
+    <div class="tl-item" style="border-color:rgba(51,65,85,0.5)">
+      <div class="tl-month" style="color:var(--muted)">5–9 月</div>
+      <div class="tl-temp">32–36°C</div>
+      <div class="tl-tag" style="background:rgba(232,224,218,0.8);color:var(--muted)">低量+肌力</div>
+    </div>
+    <div class="tl-item" style="border-color:var(--p2)">
+      <div class="tl-month color-2">10–11 月</div>
+      <div class="tl-temp">22–28°C</div>
+      <div class="tl-tag" style="background:var(--p2);color:var(--c2)">重建期</div>
+    </div>
+    <div class="tl-item" style="border-color:var(--p1)">
+      <div class="tl-month color-1">12 月</div>
+      <div class="tl-temp">15–22°C</div>
+      <div class="tl-tag" style="background:var(--p1);color:var(--c1)">台北馬 🏆</div>
+    </div>
+  </div>
+
+  <div class="h2 color-5">夏季電解質調整</div>
+  <div class="table-wrap">
+    <table>
+      <tr><th>氣溫條件</th><th>鈉補充目標</th><th>說明</th></tr>
+      <tr><td>&lt; 20°C</td><td>200–400 mg/hr</td><td>標準建議</td></tr>
+      <tr><td>20–28°C</td><td>300–500 mg/hr</td><td>春秋訓練</td></tr>
+      <tr><td><strong class="color-5">&gt; 28°C</strong></td><td><strong class="color-5">400–700 mg/hr</strong></td><td>台灣夏季，汗率增加 30–50%</td></tr>
+    </table>
+  </div>
+
+  <div class="h2 color-5">在地資源速查</div>
+  <div class="table-wrap">
+    <table>
+      <tr><th>資源</th><th>用途</th></tr>
+      <tr><td><strong>台新女子路跑</strong>（每年 4 月）</td><td>台灣最大女性路跑賽，半馬/10km，AIMS 認證，連辦 15 年</td></tr>
+      <tr><td><strong>台北馬拉松</strong>（每年 12 月）</td><td>冬季最佳氣候，全馬 PB 首選</td></tr>
+      <tr><td><a href="https://www.menopause.org.tw" target="_blank" style="color:var(--c5)">台灣更年期醫學會</a></td><td>HRT 諮詢、醫師名單、2024 IMS 白皮書繁中版</td></tr>
+      <tr><td><a href="https://running.biji.co" target="_blank" style="color:var(--c5)">運動筆記</a></td><td>賽事報名、訓練文章、跑者社群</td></tr>
+      <tr><td><a href="https://www.runningquotient.com" target="_blank" style="color:var(--c5)">RQ 跑力</a></td><td>訓練數據分析、完賽時間預測</td></tr>
+      <tr><td>各大醫學中心放射科</td><td>DXA 骨密度掃描（每 2 年，健保部分給付）</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ═══ INTEGRATION ═══ -->
+<section class="section" id="integration">
+  <div class="section-header">
+    <div class="section-num" style="background:rgba(241,245,249,0.08)">🧩</div>
+    <div class="section-title">五份研究整合要點</div>
+  </div>
+
+  <div class="table-wrap">
+    <table class="int-table">
+      <tr>
+        <th>主題</th>
+        <th>跨子研究關聯</th>
+      </tr>
+      <tr>
+        <td><strong>HRT</strong></td>
+        <td>
+          <span class="int-num" style="background:var(--p1);color:var(--c1)">1</span> VO2max 維持
+          <span class="int-num" style="background:var(--p2);color:var(--c2)">2</span> 骨折風險 ↓20–40%
+          <span class="int-num" style="background:var(--p4);color:var(--c4)">4</span> 情緒穩定 / 焦慮緩解
+        </td>
+      </tr>
+      <tr>
+        <td><strong>睡眠</strong></td>
+        <td>
+          <span class="int-num" style="background:var(--p1);color:var(--c1)">1</span> 訓練恢復
+          <span class="int-num" style="background:var(--p2);color:var(--c2)">2</span> 夜間骨骼修復
+          <span class="int-num" style="background:var(--p4);color:var(--c4)">4</span> 情緒調節（三份研究共同強調）
+        </td>
+      </tr>
+      <tr>
+        <td><strong>維持訓練量</strong></td>
+        <td>
+          <span class="int-num" style="background:var(--p1);color:var(--c1)">1</span> 防 VO2max 退化（最關鍵單一行為）
+          <span class="int-num" style="background:var(--p4);color:var(--c4)">4</span> 打破更年期憂鬱負向循環
+        </td>
+      </tr>
+      <tr>
+        <td><strong>肌力訓練</strong></td>
+        <td>
+          <span class="int-num" style="background:var(--p1);color:var(--c1)">1</span> 跑步表現（臀肌、股四頭肌）
+          <span class="int-num" style="background:var(--p2);color:var(--c2)">2</span> 傷害預防（跑前臀中肌必啟動）
+        </td>
+      </tr>
+      <tr>
+        <td><strong>蛋白質</strong></td>
+        <td>
+          <span class="int-num" style="background:var(--p1);color:var(--c1)">1</span> 基礎：1.6 g/kg/day
+          <span class="int-num" style="background:var(--p2);color:var(--c2)">2</span> 傷害期提升至 1.8–2.2 g/kg/day
+        </td>
+      </tr>
+      <tr>
+        <td><strong>維生素 D + K₂</strong></td>
+        <td>
+          <span class="int-num" style="background:var(--p1);color:var(--c1)">1</span> 基礎補充
+          <span class="int-num" style="background:var(--p2);color:var(--c2)">2</span> 目標血清 &gt;40 ng/mL 防骨折
+          <span class="int-num" style="background:var(--p5);color:var(--c5)">5</span> 台灣日照充足但仍需補充
+        </td>
+      </tr>
+      <tr>
+        <td><strong>電解質 / 補給</strong></td>
+        <td>
+          <span class="int-num" style="background:var(--p3);color:var(--c3)">3</span> 40+ 女性應更早（15–20 min）開始，上限偏高（75–90 g/hr）
+          <span class="int-num" style="background:var(--p5);color:var(--c5)">5</span> 台灣夏季鈉需提升至 400–700 mg/hr
+        </td>
+      </tr>
+      <tr>
+        <td><strong>心理框架</strong></td>
+        <td>
+          <span class="int-num" style="background:var(--p4);color:var(--c4)">4</span> 每週小目標達成是動機燃料
+          <span class="int-num" style="background:var(--p1);color:var(--c1)">1</span> 直接支撐 12 個月週期計畫的執行一致性
+        </td>
+      </tr>
+      <tr>
+        <td><strong>台灣賽事策略</strong></td>
+        <td>
+          <span class="int-num" style="background:var(--p5);color:var(--c5)">5</span> 冬季強化（12–2 月）對應
+          <span class="int-num" style="background:var(--p1);color:var(--c1)">1</span> 高強度課表最佳執行窗口；台新女子路跑（4 月）是
+          <span class="int-num" style="background:var(--p3);color:var(--c3)">3</span> 配速補給策略的最佳實戰舞台
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="callout" style="background:rgba(99,102,241,0.08);border-color:var(--c1);margin-top:32px">
+    <strong class="color-1">📌 最終行動優先序</strong>
+    ① 確認每日能量攝取達標（≥45 kcal/kg FFM）防 RED-S　②每週跑前蚌殼式 × 15 + 側走 × 15　③每 6 個月驗鐵蛋白 + 維生素 D　④若有更年期症狀影響訓練，認真討論 HRT　⑤選定台新女子路跑（4 月）作為半馬目標賽
+  </div>
+</section>
+
+</div><!-- /main -->
+
+<footer>
+  <p>40+ 女性跑者馬拉松研究計畫 · 由 Claude Code + ARS v3.9.4 生成 · 2026-05-21</p>
+  <p style="margin-top:6px">本報告為個人研究參考用途 · 醫療相關建議（HRT、DXA、補劑）請諮詢專科醫師</p>
+</footer>
+
+<script>
+  // Active nav on scroll
+  const sections = document.querySelectorAll('.section');
+  const navLinks = document.querySelectorAll('.nav a');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(a => a.classList.remove('active'));
+        const id = e.target.id;
+        const link = document.querySelector(`.nav a[href="#${id}"]`);
+        if (link) link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-50% 0px -50% 0px' });
+  sections.forEach(s => obs.observe(s));
+</script>
+</body>
+</html>
